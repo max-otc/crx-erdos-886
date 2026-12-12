@@ -1,6 +1,6 @@
-# Erdős Problem #886: proof from openai/math (Lean in progress)
+# Erdős Problem #886: Lean proof from openai/math
 
-**Status (17:04 ET, 12 Dec 2026).** Paper proof below, checked by an independent AI reader. The Lean files (`Derivations.lean`, `Challenge.lean`, `Solution.lean`) are in build against openai/math commit 0a7d702 on Lean v4.35.0-rc2 with Mathlib `0653561`. The vendored openai/math files (`OAI/`) and the axiom check of `Erdos886.erdos_886` follow when the build passes.
+**Status (17:48 ET, 12 Dec 2026).** The Lean build passes against openai/math commit 0a7d702 on Lean v4.35.0-rc2 with Mathlib `0653561`: `Erdos886.erdos_886` depends only on `propext`, `Classical.choice` and `Quot.sound`. An independent AI reader checked a paper proof of the same statement from Theorem A of the same release; the Lean follows the route below. No human referee has reviewed the proof.
 
 **Result.** `Challenge.lean` states, and `Solution.lean` gives the Lean proof of, Erdős Problem 886 in its formal-conjectures form (`Erdos886.erdos_886`, commit 599cfdf): for every ε > 0 there is K such that, for all large n, n has at most K divisors in (n^(1/2), n^(1/2) + n^(1/2−ε)).
 

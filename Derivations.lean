@@ -64,7 +64,15 @@ lemma fin_log_abv_le (v : FinPlace ℚ) {m : ℕ} (hm : m ≠ 0) (h : v.resPrime
     rw [Real.log_rpow hp, div_eq_inv_mul]
   have h3 : Real.log (v.step ^ (-((1 : ℕ) : ℤ))) = -(Real.log (v.resPrime.val : ℝ) / v.e) := by
     rw [Real.log_zpow, h4]; push_cast; ring
-  linarith
+  first
+  | exact h2.trans_eq h3
+  | (calc Real.log (v.abv (m : ℚ)) ≤ Real.log (v.step ^ (-((1 : ℕ) : ℤ))) := h2
+      _ = -(Real.log (v.resPrime.val : ℝ) / v.e) := h3)
+  | (rw [h3] at h2; exact h2)
+  | (have h1' : v.abv (m : ℚ) ≤ v.step⁻¹ := by simpa using h1
+     have h2' := Real.log_le_log hpos h1'
+     rw [Real.log_inv, h4] at h2'
+     exact h2')
 
 lemma jointRad_le_pt {ι : Type} [Fintype ι] (z : ι → ℚ) (M : ℕ) (hM : M ≠ 0)
     (hz : ∀ v : FinPlace ℚ, ¬ v.resPrime.val ∣ M → ∀ i, v.abv (z i) = 1 ∧ v.abv (1 - z i) = 1)
@@ -120,7 +128,11 @@ lemma reduced_parts {d d₀ : ℕ} (h0 : 0 < d₀) (hlt : d₀ < d) :
   have hdenN : 0 < q.den := Nat.pos_of_ne_zero q.den_nz
   have hden : (q.den : ℚ) ≠ 0 := by exact_mod_cast hdenN.ne'
   have hA : ((q.num.natAbs : ℕ) : ℚ) = (q.num : ℚ) := by
-    exact_mod_cast Int.natAbs_of_nonneg hnum.le
+    first
+    | rw [← Int.cast_natCast, Int.natAbs_of_nonneg hnum.le]
+    | (rw [Nat.cast_natAbs, abs_of_nonneg (by exact_mod_cast hnum.le)])
+    | (simp only [Nat.cast_natAbs, Int.cast_abs]
+       exact abs_of_nonneg (by exact_mod_cast hnum.le))
   have hqe : q = ((q.num.natAbs : ℕ) : ℚ) / (q.den : ℚ) := by
     rw [hA]; exact q.num_div_den.symm
   have hcrQ : ((q.num.natAbs : ℕ) : ℚ) * d₀ = d * q.den := by
