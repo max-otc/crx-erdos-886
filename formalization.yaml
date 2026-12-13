@@ -22,6 +22,13 @@ sources:
     id: "Acta Arith. 79 (1997), 353-359"
     relationship: "background"
     note: "Source of the question; Erdős attributes the conjecture to Ruzsa."
+  - title: "openai/math release of 12 December 2026, Theorem A (joint radical bound)"
+    authors:
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "Theorem A, the joint radical bound (`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`), is the arithmetic input. The proof here applies it to the ratios d_i/d_0 of k divisors to the least one."
   - title: "Erdős Problem 886"
     authors:
       - "Thomas F. Bloom"
