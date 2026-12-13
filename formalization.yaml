@@ -46,6 +46,9 @@ related_formalizations:
   - id: "https://github.com/linrock/math-proofs/blob/4a1f92f2aca5f32edb0c681f1e8fdca88b5d9494/erdos-886/Solution.lean"
     relationship: "independent"
     note: "Lean 4 proofs of the Erdős-Rosenfeld variants `erdos_886.variants.rosenfeld_infinite` and `erdos_886.variants.rosenfeld_bound`; they do not state `erdos_886`. The Lean here does not use them."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000029"
+    relationship: "other"
+    note: "Palomar entry PALOMAR-2026-12-09-000029 (shaivsaga/erdos-886-rosenfeld-lean): the two Rosenfeld variants of Erdős Problem 886 (variants.rosenfeld_infinite, variants.rosenfeld_bound). This repository proves the main statement Erdos886.erdos_886."
 status:
   scope: "Erdős Problem 886 (formal-conjectures `Erdos886.erdos_886`), with no hypothesis. The input is `jointRadicalBound` of openai/math at commit 0a7d702; its import closure is copied under OAI/ and built from source."
   sorry_count: 0
